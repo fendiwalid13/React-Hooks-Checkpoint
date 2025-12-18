@@ -1,0 +1,21 @@
+.Mav{
+    margin-top: 100px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.ahmer{
+    color: red;
+    border:none;
+    background-color: transparent;
+        text-decoration: underline;
+    font-weight: bold;
+}
+.akther{
+    color: green;
+    border:none;
+    background-color: transparent;
+    text-decoration: underline;
+    font-weight: bold;
+}
