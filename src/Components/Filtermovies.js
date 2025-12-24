@@ -1,22 +1,24 @@
-import Button from 'react-bootstrap/Button';
-import Rating from '@mui/material/Rating';
-import { useState } from "react"
 
-const Filtermovies=({setFiTitle,setFiRating,fiTitle, fiRating})=>{
 
- const handleReset=()=>{
-    setFiTitle('')
-    setFiRating(0)
- }
+
+
+import { Rating } from "@mui/material"
+import { Button } from "react-bootstrap"
+
+const FilterMovies=({setFiTitle, setNjoum, fiTitle, njoum})=>{
+
+    const handleReset=()=>{
+        setFiTitle('')
+        setNjoum(0)
+    }
 
     return(
-        <div>
-            <input type="text" placeholder="Search here..." onChange={(e)=>setFiTitle(e.target.value)} value={fiTitle}/>
-            <Rating value={fiRating} onChange={(e)=>setFiRating(e.target.value)}/>
-            <Button onClick={handleReset} variant="warning">Reset</Button>
+        <div id="filterm">
+            <input value={fiTitle} type="text" onChange={(e)=> setFiTitle(e.target.value)}/>
+            <Rating value={njoum} onChange={(e)=> setNjoum(e.target.value)}/>
+            <Button variant="warning" onClick={handleReset}>Reset</Button>
         </div>
     )
 }
 
-
-export default Filtermovies
+export default FilterMovies

@@ -19,3 +19,20 @@
     text-decoration: underline;
     font-weight: bold;
 }
+
+
+#addm{
+    display: flex;
+    justify-content: right; 
+    margin-top: 20px;
+    margin-bottom: 10px;
+}   
+#filterm{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+

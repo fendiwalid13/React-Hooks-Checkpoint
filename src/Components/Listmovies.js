@@ -1,22 +1,32 @@
-import Cardmovies from '../Components/Cardmovies'
-
-const Listmovies=({mov,fiTitle,fiRating})=>{
 
 
+import AddMovie from "./AddMovie"
+import CardMovie from "./CardMovie"
+import FilterMovies from "./FilterMovies"
 
+const ListMovies=({movies, fiTitle, njoum, setFiTitle,setNjoum,setMovies})=>{
 
+    var x = movies.filter((el,i,t)=> el.title.toUpperCase().includes(fiTitle.toUpperCase()) && el.rating >= njoum)
     return(
-        <div className='Mav'>
+        <div>
+            <FilterMovies setFiTitle={setFiTitle} setNjoum={setNjoum} fiTitle={fiTitle} njoum={njoum}/>
+            <AddMovie movies={movies} setMovies={setMovies}/>
+
+        
+        <div className="divFlex">
             {
-                mov.filter((el,i,t)=>el.title.toUpperCase().includes(fiTitle.toUpperCase()) && el.rating>= fiRating).length==0?
+
+                x.length === 0 ?
+
                 <h1>Not Found</h1>
-                 :
-                mov.filter((el,i,t)=>el.title.toUpperCase().includes(fiTitle.toUpperCase()) && el.rating>= fiRating)
-                .map((el,i,t)=><Cardmovies key={i}  el={el}/>)
+
+                :
+
+                x.map((el,i,t)=> <CardMovie el={el}/>)
             }
+        </div>
         </div>
     )
 }
 
-
-export default Listmovies
+export default ListMovies
